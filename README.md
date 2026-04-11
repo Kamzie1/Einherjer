@@ -1,0 +1,2 @@
+# Einherjer
+Hexagonal strategic game

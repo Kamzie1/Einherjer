@@ -17,6 +17,6 @@ namespace Net
         NetworkManager(const sf::IpAddress ip, const unsigned short port, int timeout);
         sf::Socket::Status connect();
         void update(std::queue<std::unique_ptr<IPacket>> &actions);
-        void send(sf::Packet packet);
+        sf::Socket::Status send(sf::Packet packet);
     };
 }

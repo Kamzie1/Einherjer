@@ -11,7 +11,7 @@ int main()
     Core::Map map_(10, 10);
     Gui::Map map(&map_);
     sf::View camera(sf::FloatRect({0.f, 0.f}, {800.f, 600.f}));
-    camera.zoom(1.0f);
+    camera.zoom(2.0f);
     window.setView(camera);
     while (window.isOpen())
     {

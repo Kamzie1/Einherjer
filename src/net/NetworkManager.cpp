@@ -29,8 +29,8 @@ namespace Net
             }
         }
     }
-    void NetworkManager::send(sf::Packet packet)
+    sf::Socket::Status NetworkManager::send(sf::Packet packet)
     {
-        socket_.send(packet);
+        return socket_.send(packet);
     }
 }

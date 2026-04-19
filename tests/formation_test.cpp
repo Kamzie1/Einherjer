@@ -22,7 +22,7 @@ int main()
     TEST_EXPECT_TRUE(ctx, !formation.canSplit({0, 1, 2, 3, 4, 5, 6, 0}));
     TEST_EXPECT_TRUE(ctx, !formation.trySplitUnit({0}, formation));
 
-    formation.move(Core::Location(1, 2));
+    formation.setLocation(Core::Location(1, 2));
     TEST_EXPECT_TRUE(ctx, formation.atLocation(Core::Location(1, 2)));
 
     Core::Formation copied = formation;

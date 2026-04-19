@@ -2,6 +2,7 @@
 #include "Location.hpp"
 #include <optional>
 #include <queue>
+#include <utility>
 
 namespace Core
 {
@@ -29,7 +30,7 @@ namespace Core
 
     Map::Map(int rows, int cols, std::vector<tile_t> map) : rows_(rows), cols_(cols), map_(map.begin(), map.end()) {}
 
-    tile_t Map::getTile(const Location location) const
+    const tile_t Map::getTile(const Location location) const
     {
         return map_[location.toInt(cols_)];
     }
@@ -39,20 +40,20 @@ namespace Core
         std::vector<bool> visited(rows_ * cols_, false);
         std::vector<Location> locations;
         visited.at(f.location().toInt(cols_)) = true;
-        std::priority_queue<location_and_point> pq;
+        std::priority_queue<std::pair<Location, int>> pq;
         locations.push_back(f.location());
         pq.emplace(f.location(), f.vision());
         while (!pq.empty())
         {
-            location_and_point lp = pq.top();
+            std::pair<Location, int> lp = pq.top();
             pq.pop();
-            for (Location neighbour : lp.location.neighbours())
+            for (Location neighbour : lp.first.neighbours())
             {
                 if (!neighbour.isValid(cols_, rows_))
                     continue;
                 if (visited.at(neighbour.toInt(cols_)))
                     continue;
-                int new_points = lp.points - f.getVisibilityCost(getTile(neighbour));
+                int new_points = lp.second - f.getVisibilityCost(getTile(neighbour));
                 if (new_points < 0)
                     continue;
                 visited.at(neighbour.toInt(cols_)) = true;
@@ -73,95 +74,57 @@ namespace Core
         buildings_.insert_range(iter);
     }
 
-    std::vector<location_and_point> Map::dijikstra(Location start, int points, cost_function_t cost_function, available_tile_function_t can_move_function) const
-    {
-        std::vector<bool> visited(rows_ * cols_, false);
-        std::vector<location_and_point> locations;
-        visited.at(start.toInt(cols_)) = true;
-        std::priority_queue<location_and_point> pq;
-        locations.emplace_back(start, points);
-        pq.emplace(start, points);
-        while (!pq.empty())
-        {
-            location_and_point lp = pq.top();
-            pq.pop();
-            for (Location neighbour : lp.location.neighbours())
-            {
-                if (!neighbour.isValid(cols_, rows_))
-                    continue;
-                if (visited.at(neighbour.toInt(cols_)))
-                    continue;
-                if (!can_move_function(neighbour))
-                    continue;
-                int new_points = lp.points - cost_function(getTile(neighbour));
-                if (new_points < 0)
-                    continue;
-                visited.at(neighbour.toInt(cols_)) = true;
-                locations.emplace_back(neighbour, new_points);
-                pq.emplace(neighbour, new_points);
-            }
-        }
-        return locations;
-    }
-
-    Map Map::getVisibleMap(const team_t team) const
-    {
-        std::vector<tile_t> visibleTiles(rows_ * cols_, 0);
-        std::vector<Location> visibleLocations;
-        for (const Formation &f : formations_.iterTeam(team))
-        {
-            visibleLocations.insert_range(visibleLocations.end(), getLocationsSeenByFormation_(f));
-            for (Location location : visibleLocations)
-            {
-                visibleTiles[location.toInt(cols_)] = map_[location.toInt(cols_)];
-            }
-        }
-        Map visibleMap(rows_, cols_, visibleTiles);
-        visibleMap.appendRangeOfFormations_(formations_.iterInLocations(visibleLocations));
-        visibleMap.appendRangeOfBuildings_(buildings_.iterInLocations(visibleLocations));
-        return visibleMap;
-    }
-
-    std::optional<Formation *> Map::getFormation(const Location l)
+    std::optional<const Formation *> Map::getFormation(const Location l) const
     {
         if (formations_.contains(l))
         {
-            return &formations_.at(l);
+            return formations_.at(l);
         }
         return std::nullopt;
     }
 
-    std::optional<Building *> Map::getBuilding(const Location l)
+    std::optional<const Building *> Map::getBuilding(const Location l) const
     {
         if (buildings_.contains(l))
         {
-            return &buildings_.at(l);
+            return buildings_.at(l);
         }
         return std::nullopt;
     }
 
-    bool Map::tryMoveFormation(Formation &f, const Location l)
+    void Map::moveFormation(const Location a, const Location b)
     {
-        if (!l.isValid(cols_, rows_))
-            return false;
-        std::optional<Formation *> formation = getFormation(l);
-        if (formation.has_value())
+        formations_.tryMove(a, b);
+    }
+
+    std::vector<std::pair<Location, int>> Map::getMovableLocations(const Location start)
+    {
+        std::vector<std::pair<Location, int>> locations;
+        std::optional<const Formation *> f_opt = getFormation(start);
+        if (!f_opt.has_value())
+            return locations;
+        const Formation *f = *f_opt;
+        std::priority_queue<std::pair<Location, int>> pq;
+        std::vector<bool> visited(rows_ * cols_, 0);
+        visited.at(start.toInt(cols_)) = 1;
+        locations.emplace_back(start, f->movement());
+        pq.emplace(start, f->movement());
+        while (!pq.empty())
         {
-            Formation form = **formation;
-            if (form.canAdd(f))
+            auto lp = pq.top();
+            pq.pop();
+            for (Location neighbour : lp.first.neighbours())
             {
-                form += f;
-                return true;
-            }
-            else
-            {
-                return false;
+                if (!neighbour.isValid(rows_, cols_))
+                    continue;
+                int points = lp.second - f->movementCost(getTile(neighbour));
+                if (points < 0)
+                    continue;
+                visited.at(neighbour.toInt(cols_)) = 1;
+                pq.emplace(neighbour, points);
+                locations.emplace_back(neighbour, points);
             }
         }
-        else
-        {
-            f.move(l);
-            return true;
-        }
+        return locations;
     }
 }

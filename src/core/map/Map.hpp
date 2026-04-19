@@ -4,21 +4,20 @@
 #include "../units/Formation.hpp"
 #include "../units/Building.hpp"
 #include <span>
-#include "EntityMap.hpp"
-
+#include "FormationMap.hpp"
+#include "BuildingMap.hpp"
+#include <utility>
 namespace Core
 {
-    struct location_and_point;
-    using cost_function_t = int (*)(tile_t);              // a function type describing a function returning an int with an argument tile_t
-    using available_tile_function_t = bool (*)(Location); // a function type describing a function checkoing if a tile is available. For example we return false if there is unit on the tile and we run movement
+    using map_t = std::vector<tile_t>;
     class Map
     {
     private:
         int rows_;
         int cols_;
-        EntityMap<Formation> formations_; // maps Location to Formation
-        EntityMap<Building> buildings_;   // maps Location to building
-        std::vector<tile_t> map_;
+        FormationMap formations_; // maps Location to Formation
+        BuildingMap buildings_;   // maps Location to building
+        map_t map_;
 
         /// @brief Returns a vector of positions visibale by Formation f
         /// @param f a Formation
@@ -39,52 +38,36 @@ namespace Core
         Map(int rows, int cols, std::vector<std::vector<tile_t>> map);
         Map(int rows, int cols, std::vector<tile_t> map);
 
-        /// @brief Returns a vector of positions reachable using dijkstra algorithm
-        /// @param start starting location
-        /// @param points initial points e.g. movement points
-        /// @param calculate_cost a function returning an int with a tile_t argument
-        /// @param can_move_function a function checking if a tile is available
-        /// @return a vector of Locations and points
-        std::vector<location_and_point> dijikstra(Location start, int points, cost_function_t calculate_cost, available_tile_function_t can_move_function) const;
-
         /// @brief Returns a tile at given location
         /// @param location
         /// @return
-        tile_t getTile(const Location location) const;
+        const tile_t getTile(const Location location) const;
 
         /// @brief returns formation at given location
         /// @param l location we want to check
         /// @return returns an optional value, formation if there is a formation and std::nullopt if there isnt(to check run .has_value())
-        std::optional<Formation *> getFormation(const Location l);
+        std::optional<const Formation *> getFormation(const Location l) const;
 
         /// @brief returns building at given location
         /// @param l location we want to check
         /// @return returns an optional value, Building if there is a building at a location and std::nullopt if there isnt(to check run .has_value())
-        std::optional<Building *> getBuilding(const Location l);
+        std::optional<const Building *> getBuilding(const Location l) const;
 
-        /// @brief Returns a map without not visible elements
-        /// @param team team of the player whose visibility we are calculating
-        /// @return Map
-        Map getVisibleMap(const team_t team) const;
+        /// @brief Moves formation from a to b
+        /// @param a
+        /// @param b
+        void moveFormation(const Location a, const Location b);
 
-        /// @brief Tries to move formation to location l
-        /// @param f reference to the formation
-        /// @param l location to move formation to
-        /// @return returns false if it failed to move the formation
-        bool tryMoveFormation(Formation &f, const Location l);
-    };
+        /// @brief Returns a vector of location (for GUI to display)
+        /// @param start
+        /// @return
+        std::vector<std::pair<Location, int>> getMovableLocations(const Location start);
 
-    /// @brief Structure representing a location and points left on that location while traversing e.g. movement points
-    struct location_and_point
-    {
-        Location location;
-        int points;
+        size_t size() const { return rows_ * cols_; }
 
-        bool operator<(const location_and_point &other) const
-        {
-            if (points != other.points)
-                return points < other.points;
-            return location < other.location;
-        }
+        int rows() const { return rows_; }
+        int cols() const { return cols_; }
+        auto begin() const { return map_.begin(); }
+        auto end() const { return map_.end(); }
     };
 }

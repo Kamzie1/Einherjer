@@ -16,7 +16,8 @@ namespace Core
         Location location() const;
         owner_t owner() const;
         team_t team() const;
-        bool isOwned(owner_t o) const;
-        bool inTeam(team_t t) const;
+        void setLocation(const Location l);
+        bool isOwned(const owner_t o) const;
+        bool inTeam(const team_t t) const;
     };
 }

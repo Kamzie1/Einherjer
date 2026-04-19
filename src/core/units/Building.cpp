@@ -19,13 +19,18 @@ namespace Core
         return team_;
     }
 
-    bool Building::isOwned(owner_t o) const
+    bool Building::isOwned(const owner_t o) const
     {
         return owner_ == o;
     }
 
-    bool Building::inTeam(team_t t) const
+    bool Building::inTeam(const team_t t) const
     {
         return team_ == t;
+    }
+
+    void Building::setLocation(const Location l)
+    {
+        location_ = l;
     }
 }

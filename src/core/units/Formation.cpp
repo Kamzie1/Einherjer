@@ -102,8 +102,7 @@ namespace Core
         f.size_ = pos.size();
         return true;
     }
-
-    void Formation::move(Location l)
+    void Formation::setLocation(const Location l)
     {
         location_ = l;
     }
@@ -131,5 +130,15 @@ namespace Core
     bool Formation::inTeam(team_t t) const
     {
         return team_ == t;
+    }
+
+    int Formation::movementCost(const tile_t tile) const
+    {
+        return 5;
+    }
+
+    int Formation::movement() const
+    {
+        return 5;
     }
 }

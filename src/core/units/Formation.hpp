@@ -32,13 +32,15 @@ namespace Core
         void addUnits(Formation &f);
         bool canSplit(std::vector<int> pos) const;
         bool trySplitUnit(std::vector<int> pos, Formation &f);
-        void move(Location l);
+        void setLocation(const Location l);
+        int movement() const;
+        int movementCost(const tile_t tile) const;
 
         Formation operator+(Formation f);
         Formation &operator+=(Formation &f);
 
-        bool atLocation(Location l) const;
-        bool isOwned(owner_t o) const;
-        bool inTeam(team_t t) const;
+        bool atLocation(const Location l) const;
+        bool isOwned(const owner_t o) const;
+        bool inTeam(const team_t t) const;
     };
 }

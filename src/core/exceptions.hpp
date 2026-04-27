@@ -2,7 +2,7 @@
 #include <exception>
 #include <string>
 
-namespace Core
+namespace Einherjer::Core
 {
     struct error : std::exception
     {

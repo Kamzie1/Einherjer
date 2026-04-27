@@ -1,7 +1,7 @@
 #include "Test.hpp"
 #include <iostream>
 #include <cstdint>
-namespace Net
+namespace Einherjer::Net
 {
     void Test::execute(Core::Map *map) const
     {

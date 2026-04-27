@@ -1,7 +1,7 @@
 #pragma once
 #include "core/map/Map.hpp"
 #include <SFML/Network.hpp>
-namespace Net
+namespace Einherjer::Net
 {
     class IPacket
     {

@@ -3,7 +3,7 @@
 #include <SFML\Graphics.hpp>
 #include <filesystem>
 
-namespace Gui
+namespace Einherjer::Gui
 {
     class Map : public sf::Drawable
     {

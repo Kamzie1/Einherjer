@@ -1,5 +1,5 @@
 #pragma once
-namespace Core
+namespace Einherjer::Core
 {
     using vision_t = int;
     using team_t = int;

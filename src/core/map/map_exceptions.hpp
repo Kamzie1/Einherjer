@@ -1,7 +1,7 @@
 #pragma once
 #include "../exceptions.hpp"
 
-namespace Core
+namespace Einherjer::Core
 {
     struct incorrectLocation : error
     {

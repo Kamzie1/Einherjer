@@ -2,7 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
 
-namespace Gui
+namespace Einherjer::Gui
 {
     class MapCamera
     {

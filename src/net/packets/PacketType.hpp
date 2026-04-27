@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <SFML/Network.hpp>
-namespace Net
+namespace Einherjer::Net
 {
 #define LIST_OF_PACKET_TYPES \
     PACKET(Test)

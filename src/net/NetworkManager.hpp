@@ -2,7 +2,7 @@
 #include <SFML/Network.hpp>
 #include "packets/IPacket.hpp"
 #include <queue>
-namespace Net
+namespace Einherjer::Net
 {
     class NetworkManager
     {

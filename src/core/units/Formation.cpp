@@ -1,7 +1,7 @@
 #include "Formation.hpp"
 #include "../map/Location.hpp"
 
-namespace Core
+namespace Einherjer::Core
 {
     Formation::Formation() : size_(0), owner_(0), team_(0), location_()
     {

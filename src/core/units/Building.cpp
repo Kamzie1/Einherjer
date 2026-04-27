@@ -1,6 +1,6 @@
 #include "Building.hpp"
 
-namespace Core
+namespace Einherjer::Core
 {
     Building::Building() : owner_(0), team_(0), location_() {}
 

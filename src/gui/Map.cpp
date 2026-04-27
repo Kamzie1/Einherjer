@@ -1,6 +1,6 @@
 #include "Map.hpp"
 
-namespace Gui
+namespace Einherjer::Gui
 {
     Map::Map(const Core::Map *map) : map_(map), tile_(tile_img), vertices_(sf::PrimitiveType::Triangles, map_->size() * 6), scale_(2)
     {

@@ -1,5 +1,5 @@
 #include "MapCamera.hpp"
-namespace Gui
+namespace Einherjer::Gui
 {
     const sf::View &MapCamera::getMiniMapView() const
     {

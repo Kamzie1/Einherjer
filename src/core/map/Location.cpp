@@ -3,7 +3,7 @@
 #include <array>
 #include <cstdlib>
 
-namespace Core
+namespace Einherjer::Core
 {
     bool cubicLocation::valid(int q, int r, int s)
     {

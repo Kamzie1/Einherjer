@@ -1,6 +1,6 @@
 #include "EntityMap.hpp"
 #include "../units/Building.hpp"
-namespace Core
+namespace Einherjer::Core
 {
     class BuildingMap : public EntityMap<Building>
     {

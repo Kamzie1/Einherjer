@@ -6,7 +6,7 @@
 #include <tuple>
 #include <cstddef>
 
-namespace Core
+namespace Einherjer::Core
 {
     struct Location;
     struct axialLocation;
@@ -154,12 +154,11 @@ namespace Core
 namespace std
 {
     template <>
-    struct hash<Core::Location>
+    struct hash<Einherjer::Core::Location>
     {
-        std::size_t operator()(const Core::Location &loc) const
+        std::size_t operator()(const Einherjer::Core::Location &loc) const
         {
-            // Obliczamy hash dla poszczególnych pól i łączymy je
-            // (Użycie XOR '^' i przesunięcia bitowego '<<' to standardowy prosty sposób)
+            // TODO: Refactor
             std::size_t h1 = std::hash<int>{}(loc.x);
             std::size_t h2 = std::hash<int>{}(loc.y);
             return h1 ^ (h2 << 1);

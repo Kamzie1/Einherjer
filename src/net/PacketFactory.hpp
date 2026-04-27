@@ -5,7 +5,7 @@
 #include "packets/Test.hpp"
 #include "packets/PacketType.hpp"
 
-namespace Net
+namespace Einherjer::Net
 {
     class PacketFactory
     {

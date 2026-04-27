@@ -2,7 +2,7 @@
 #include "types.hpp"
 #include "../map/Location.hpp"
 
-namespace Core
+namespace Einherjer::Core
 {
     class Building
     {

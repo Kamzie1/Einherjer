@@ -4,7 +4,7 @@
 #include <queue>
 #include <utility>
 
-namespace Core
+namespace Einherjer::Core
 {
     // initialize map with empty Tiles
     Map::Map(int rows, int cols) : map_(rows * cols, 0), rows_(rows), cols_(cols) {}

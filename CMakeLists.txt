@@ -19,11 +19,12 @@ FetchContent_MakeAvailable(SFML)
 add_subdirectory(src/core)
 add_subdirectory(src/gui)
 add_subdirectory(src/net)
+add_subdirectory(src/game)
 
 add_executable(main src/main.cpp)
 target_compile_features(main PRIVATE cxx_std_26)
 
-target_link_libraries(main PRIVATE einherjer_gui einherjer_core einherjer_net)
+target_link_libraries(main PRIVATE einherjer)
 
 include(CTest)
 if(BUILD_TESTING)

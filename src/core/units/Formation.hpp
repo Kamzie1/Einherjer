@@ -6,7 +6,7 @@
 #include <optional>
 #include "types.hpp"
 
-namespace Core
+namespace Einherjer::Core
 {
     class Formation
     {

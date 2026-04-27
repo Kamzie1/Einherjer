@@ -2,7 +2,7 @@
 #include "IPacket.hpp"
 #include "core/map/Map.hpp"
 #include "PacketType.hpp"
-namespace Net
+namespace Einherjer::Net
 {
     class Test : public IPacket
     {

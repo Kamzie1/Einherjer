@@ -5,7 +5,7 @@
 #include "../units/Entity.hpp"
 #include <memory>
 
-namespace Core
+namespace Einherjer::Core
 {
     /// @brief This is a map that stores Location->Entity records and provides usefull iterators
     /// @brief This class requiers T to implement Entity concept, a concept is a group of functions a class must implement

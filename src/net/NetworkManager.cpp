@@ -2,7 +2,7 @@
 #include <SFML/Network.hpp>
 #include "PacketFactory.hpp"
 #include "packets/IPacket.hpp"
-namespace Net
+namespace Einherjer::Net
 {
     NetworkManager::NetworkManager(const sf::IpAddress ip, const unsigned short port) : NetworkManager(ip, port, 5) {}
 

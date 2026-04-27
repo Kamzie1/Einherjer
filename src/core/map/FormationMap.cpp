@@ -1,5 +1,5 @@
 #include "FormationMap.hpp"
-namespace Core
+namespace Einherjer::Core
 {
     bool FormationMap::tryMove(const Location &from, const Location &to)
     {

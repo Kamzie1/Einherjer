@@ -1,6 +1,6 @@
 #include "EntityMap.hpp"
 #include "../units/Formation.hpp"
-namespace Core
+namespace Einherjer::Core
 {
     class FormationMap : public EntityMap<Formation>
     {

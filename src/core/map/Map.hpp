@@ -7,7 +7,7 @@
 #include "FormationMap.hpp"
 #include "BuildingMap.hpp"
 #include <utility>
-namespace Core
+namespace Einherjer::Core
 {
     using map_t = std::vector<tile_t>;
     class Map

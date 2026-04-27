@@ -2,7 +2,7 @@
 #include "../map/Location.hpp"
 #include "types.hpp"
 
-namespace Core
+namespace Einherjer::Core
 {
 
     /// @brief This is a concept that requires two bool functions:

@@ -1,5 +1,5 @@
 #pragma once
-#include "../core/map/Map.hpp"
+#include "core/map/Map.hpp"
 #include <SFML\Graphics.hpp>
 #include <filesystem>
 
@@ -20,6 +20,7 @@ namespace Gui
     public:
         Map(const Core::Map *map);
         void build();
+        const sf::Vector2f getSize() const;
         void draw(sf::RenderTarget &target, sf::RenderStates states) const override;
     };
 

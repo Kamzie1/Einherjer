@@ -33,4 +33,16 @@ namespace Net
     {
         return socket_.send(packet);
     }
+
+    sf::Socket::Status NetworkManager::mockSend(sf::Packet packet, std::queue<std::unique_ptr<IPacket>> &actions)
+    {
+        std::unique_ptr<IPacket> action = PacketFactory::createAction(packet);
+
+        if (action)
+        {
+            actions.push(std::move(action));
+        }
+        return sf::Socket::Status::Done;
+    }
+
 }

@@ -18,5 +18,6 @@ namespace Net
         sf::Socket::Status connect();
         void update(std::queue<std::unique_ptr<IPacket>> &actions);
         sf::Socket::Status send(sf::Packet packet);
+        sf::Socket::Status mockSend(sf::Packet packet, std::queue<std::unique_ptr<IPacket>> &actions);
     };
 }

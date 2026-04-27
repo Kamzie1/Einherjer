@@ -2,28 +2,34 @@
 #include <iostream>
 #include <time.h>
 #include "gui/Map.hpp"
+#include "gui/MapCamera.hpp"
 #include "core/map/Map.hpp"
-// #include <SFML\Graphics>
 
 int main()
 {
-    sf::RenderWindow window(sf::VideoMode({1920, 1080}), "SFML works!");
-    Core::Map map_(10, 10);
+    sf::RenderWindow window(sf::VideoMode({1900, 1200}), "SFML works!");
+    Core::Map map_(30, 30);
     Gui::Map map(&map_);
-    sf::View camera(sf::FloatRect({0.f, 0.f}, {800.f, 600.f}));
-    camera.zoom(2.0f);
-    window.setView(camera);
+    Gui::MapCamera mapCamera({1900, 1200}, map.getSize(), {0, 0}, 800);
+    sf::Clock clock;
     while (window.isOpen())
     {
+        sf::Time dt = clock.restart();
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
                 window.close();
         }
+        mapCamera.update(dt.asSeconds());
 
         window.clear();
 
+        window.setView(mapCamera.getMapView());
         window.draw(map);
+        window.setView(mapCamera.getMiniMapView());
+        window.draw(mapCamera.getMiniMapBackgroundBox());
+        window.draw(map);
+        window.draw(mapCamera.getMiniMapCurrentPositionOutline());
         window.display();
     }
 }

@@ -67,4 +67,8 @@ namespace Gui
 
         target.draw(vertices_, states);
     }
+    const sf::Vector2f Map::getSize() const
+    {
+        return {tile_width * (map_->cols()) + tile_width / 4 * 3, tile_height * map_->rows() * 7 / 8};
+    }
 }

@@ -1,6 +1,7 @@
 add_library(einherjer_gui STATIC
    Map.cpp 
    MapCamera.cpp
+   Formation.cpp
 )
 
 target_compile_features(einherjer_gui PUBLIC cxx_std_26)

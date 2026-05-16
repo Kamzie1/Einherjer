@@ -1,6 +1,6 @@
 add_library(einherjer_net STATIC
    NetworkManager.cpp
-   packets/Test.cpp
+   packets/Move.cpp
 )
 
 target_compile_features(einherjer_net PUBLIC cxx_std_26)

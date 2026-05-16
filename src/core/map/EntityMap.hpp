@@ -49,6 +49,12 @@ namespace Einherjer::Core
         }
 
     public:
+        /// @brief
+        /// @return size of an entity map
+        size_t size() const
+        {
+            return mmap_.size();
+        }
         /// @brief Checks if EntityMap contains entity at location l
         /// @param l
         /// @return

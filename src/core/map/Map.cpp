@@ -127,4 +127,16 @@ namespace Einherjer::Core
         }
         return locations;
     }
+    const FormationMap &Map::getFormations() const
+    {
+        return formations_;
+    }
+    size_t Map::getFormationsCount() const
+    {
+        return formations_.size();
+    }
+    void Map::spawn(std::unique_ptr<Formation> formation, Location l)
+    {
+        formations_.try_emplace(l, std::move(formation));
+    }
 }

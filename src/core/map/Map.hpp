@@ -69,5 +69,9 @@ namespace Einherjer::Core
         int cols() const { return cols_; }
         auto begin() const { return map_.begin(); }
         auto end() const { return map_.end(); }
+
+        const FormationMap &getFormations() const;
+        size_t getFormationsCount() const;
+        void spawn(std::unique_ptr<Formation> formation, Location l);
     };
 }

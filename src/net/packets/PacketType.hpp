@@ -4,7 +4,7 @@
 namespace Einherjer::Net
 {
 #define LIST_OF_PACKET_TYPES \
-    PACKET(Test)
+    PACKET(Move)
 
     enum class PacketType : std::int32_t
     {
@@ -25,4 +25,5 @@ namespace Einherjer::Net
         type = static_cast<PacketType>(typeInt);
         return packet;
     }
+
 }

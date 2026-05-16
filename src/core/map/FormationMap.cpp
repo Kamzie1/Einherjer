@@ -1,4 +1,5 @@
 #include "FormationMap.hpp"
+#include <iostream>
 namespace Einherjer::Core
 {
     bool FormationMap::tryMove(const Location &from, const Location &to)
@@ -14,6 +15,7 @@ namespace Einherjer::Core
         }
 
         node.key() = to;
+        node.mapped()->setLocation(to);
 
         auto insert_result = mmap_.insert(std::move(node));
 

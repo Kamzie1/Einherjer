@@ -91,6 +91,7 @@ namespace Einherjer::Gui
 
     Core::Location windowPositionToLocation(sf::Vector2i position, sf::Vector2i windowSize)
     {
+        // zmiana
     }
 
     void Map::onEvent(sf::Event *event, sf::Vector2f cameraPosition, sf::Vector2i windowSize)
